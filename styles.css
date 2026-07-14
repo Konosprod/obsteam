@@ -10,3 +10,20 @@
 .steam-library-sync-status.is-error {
 	color: var(--text-error);
 }
+
+.steam-library-sync-warning {
+	margin-top: 0.5em;
+	font-size: 0.8em;
+	color: var(--text-muted);
+}
+
+.steam-login-modal {
+	width: 480px;
+}
+
+.steam-login-webview {
+	display: block;
+	width: 100%;
+	height: 640px;
+	border: none;
+}

@@ -33,7 +33,11 @@ export default class SteamLibrarySyncPlugin extends Plugin {
 		});
 
 		this.app.workspace.onLayoutReady(() => {
-			if (this.settings.autoSyncOnStartup && this.settings.apiKey && this.settings.steamId64) {
+			const hasCredentials =
+				this.settings.authMode === "cookie"
+					? !!this.settings.steamLoginSecure
+					: !!(this.settings.apiKey && this.settings.steamId64);
+			if (this.settings.autoSyncOnStartup && hasCredentials) {
 				this.runLibrarySync();
 			}
 		});

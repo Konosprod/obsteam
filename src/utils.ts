@@ -3,7 +3,7 @@ export class ConfigError extends Error {}
 export class SteamApiError extends Error {
 	constructor(
 		message: string,
-		public readonly kind: "invalid-key" | "invalid-steamid" | "private-profile" | "network" | "unknown",
+		public readonly kind: "invalid-key" | "invalid-steamid" | "private-profile" | "network" | "unknown" | "cookie-expired",
 	) {
 		super(message);
 	}

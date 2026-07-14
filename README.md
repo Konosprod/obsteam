@@ -19,15 +19,33 @@ Un fichier `SteamLibrary/Games.base` est cree automatiquement (une seule fois) a
 
 ## Configuration
 
-Dans les parametres du plugin :
+Le plugin propose deux **modes d'authentification**, au choix dans ses parametres :
+
+### Mode "Cle API" (profil public)
+
+A utiliser si votre profil Steam peut rester public. Le plus simple et le plus robuste (API officielle Valve).
 
 1. **Cle API Steam** : obtenez-la sur [steamcommunity.com/dev/apikey](https://steamcommunity.com/dev/apikey) (necessite une confirmation Steam Guard).
 2. **SteamID64** : identifiant numerique a 17 chiffres de votre profil. Si votre profil Steam a une URL personnalisee, vous pouvez trouver votre SteamID64 via un site comme [steamid.io](https://steamid.io).
 3. Verifiez que le parametre de confidentialite **"Details du jeu"** de votre profil Steam est sur **Public** (Steam > Profil > Modifier le profil > Confidentialite), sinon la bibliotheque ne pourra pas etre recuperee.
-4. **Synchronisation automatique au demarrage** : lance une synchronisation a chaque ouverture d'Obsidian (desactive par defaut).
-5. **Inclure les jeux gratuits joues** : inclut les jeux free-to-play dans la synchronisation (active par defaut).
-6. **Telecharger les illustrations** : telecharge la jaquette de chaque jeu dans le vault (active par defaut).
-7. Utilisez le bouton **Test connection** pour verifier votre cle API et votre SteamID64 avant de lancer une synchronisation complete.
+4. **Inclure les jeux gratuits joues** : inclut les jeux free-to-play dans la synchronisation (active par defaut).
+5. Utilisez le bouton **Test connection** pour verifier votre cle API et votre SteamID64 avant de lancer une synchronisation complete.
+
+### Mode "Connexion Steam" (profil prive)
+
+A utiliser si vous voulez garder votre profil Steam prive pour le grand public tout en synchronisant votre propre bibliotheque. Necessite la version bureau d'Obsidian (`isDesktopOnly`).
+
+1. Selectionnez **"Connexion Steam (profil prive)"** dans le menu deroulant "Mode d'authentification".
+2. Cliquez sur **"Se connecter a Steam"** : une fenetre de connexion Steam s'ouvre (identique a votre navigateur habituel, avec Steam Guard). Une fois connecte, la fenetre se ferme automatiquement et le statut affiche "Connecte en tant que {SteamID64}".
+3. Utilisez le bouton **"Tester"** pour verifier que la connexion permet bien de recuperer votre bibliotheque.
+4. **"Se deconnecter"** efface le cookie enregistre par le plugin (n'affecte pas votre session Steam dans un navigateur).
+
+**Note de securite** : ce mode enregistre un cookie de session Steam (`steamLoginSecure`) en clair dans les donnees du plugin, avec le meme niveau de sensibilite qu'une cle API deja stockee ainsi. Ne l'utilisez pas sur un appareil partage ou non fiable. Ce cookie expire de temps en temps (reconnexion Steam ailleurs, expiration naturelle) ; en cas d'echec de synchronisation, reconnectez-vous simplement via le bouton.
+
+### Options communes
+
+- **Synchronisation automatique au demarrage** : lance une synchronisation a chaque ouverture d'Obsidian (desactive par defaut).
+- **Telecharger les illustrations** : telecharge la jaquette de chaque jeu dans le vault (active par defaut).
 
 ## Commandes
 
@@ -44,3 +62,5 @@ Dans les parametres du plugin :
 - Les illustrations sont telechargees avec un leger delai entre chaque jeu (200 ms) pour ne pas surcharger le CDN Steam ; c'est l'etape la plus longue d'une synchronisation complete (de l'ordre de la minute pour quelques centaines de jeux).
 - Certains jeux tres recents ou peu courants n'ont pas d'illustration portrait disponible ; le plugin utilise alors l'image d'en-tete du jeu (format paysage) a la place, ou aucune image si rien n'est disponible.
 - La recuperation des tags et des illustrations utilise `IStoreBrowseService`, une API interne de la boutique Steam (non documentee officiellement mais utilisee par le site Steam lui-meme). Elle pourrait evoluer sans preavis de la part de Valve.
+- Le mode "Connexion Steam" lit la page communautaire du profil (elle-meme une application React), ce qui est encore plus susceptible d'evoluer sans preavis que l'API boutique. Le plugin gere deux formats de page differents en repli l'un de l'autre, mais un changement futur de Steam pourrait necessiter une mise a jour du plugin.
+- Le mode "Connexion Steam" impose `isDesktopOnly: true` (necessite une fenetre de connexion Electron) : le plugin entier n'est plus disponible sur Obsidian mobile, meme en mode "Cle API".

@@ -1,5 +1,6 @@
 import { Notice, normalizePath, type App, type TFile } from "obsidian";
 import { ensureBaseFile } from "./baseTemplate";
+import { getOwnedGamesViaCookie } from "./communityScrape";
 import { LIBRARY_FOLDER } from "./constants";
 import { downloadCover } from "./coverArt";
 import { mergeManagedFrontmatter } from "./frontmatter";
@@ -7,7 +8,7 @@ import { buildAppidIndex } from "./noteIndex";
 import { getOwnedGames, getStoreItems, getTagDictionary } from "./steamApi";
 import { runThrottled } from "./throttle";
 import type { SteamLibrarySyncSettings } from "./settings";
-import type { GameRecord, SyncResult } from "./types";
+import type { GameRecord, SteamOwnedGame, SyncResult } from "./types";
 import { ConfigError, SteamApiError, sanitizeFilename } from "./utils";
 
 const COVER_DOWNLOAD_DELAY_MS = 200;
@@ -89,14 +90,22 @@ export async function syncLibrary(
 	settings: SteamLibrarySyncSettings,
 	saveSettings: () => Promise<void>,
 ): Promise<void> {
-	if (!settings.apiKey || !settings.steamId64) {
+	if (settings.authMode === "cookie") {
+		if (!settings.steamLoginSecure) {
+			new Notice("Steam sync : connectez-vous a votre compte Steam dans les parametres du plugin.");
+			throw new ConfigError("missing cookie");
+		}
+	} else if (!settings.apiKey || !settings.steamId64) {
 		new Notice("Steam sync : renseignez votre cle API et votre SteamID64 dans les parametres du plugin.");
 		throw new ConfigError("missing configuration");
 	}
 
 	const notice = new Notice("Steam sync : recuperation de la bibliotheque...", 0);
 	try {
-		const ownedGames = await getOwnedGames(settings.apiKey, settings.steamId64, settings.includePlayedFreeGames);
+		const ownedGames: SteamOwnedGame[] =
+			settings.authMode === "cookie"
+				? await getOwnedGamesViaCookie(settings.steamLoginSecure as string)
+				: await getOwnedGames(settings.apiKey, settings.steamId64, settings.includePlayedFreeGames);
 		const baseGames: GameRecord[] = ownedGames.map((g) => ({
 			appid: g.appid,
 			name: g.name,

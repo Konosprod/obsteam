@@ -1,9 +1,14 @@
 import { requestUrl } from "obsidian";
-import { STEAM_API_BASE, STEAM_SHARED_CDN_BASE, STEAM_TAG_DICTIONARY_URL, STORE_ASSETS_CHUNK_SIZE } from "./constants";
+import {
+	STEAM_API_BASE,
+	STEAM_ID_64_PATTERN,
+	STEAM_SHARED_CDN_BASE,
+	STEAM_TAG_DICTIONARY_URL,
+	STORE_ASSETS_CHUNK_SIZE,
+} from "./constants";
 import { SteamApiError } from "./utils";
 import type { GetOwnedGamesResponse, SteamOwnedGame, StoreBrowseAssets, StoreBrowseResponse, StoreItemInfo } from "./types";
 
-const STEAM_ID_64_PATTERN = /^\d{17}$/;
 const TAGS_PER_GAME = 15;
 
 export async function getOwnedGames(
