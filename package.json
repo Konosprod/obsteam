@@ -1,0 +1,27 @@
+{
+	"name": "steam-library-sync",
+	"version": "0.1.0",
+	"description": "Synchronise votre bibliotheque Steam vers des notes Obsidian exploitables par Bases.",
+	"main": "dist/main.js",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"dev:vault": "node scripts/copy-assets.mjs && cross-env OBSIDIAN_PLUGIN_OUTDIR=test-vault/.obsidian/plugins/steam-library-sync node esbuild.config.mjs",
+		"build": "tsc -noEmit -skipLibCheck && node scripts/copy-assets.mjs && node esbuild.config.mjs production",
+		"lint": "eslint src"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "MIT",
+	"devDependencies": {
+		"@types/node": "^20.14.2",
+		"@typescript-eslint/eslint-plugin": "^7.13.0",
+		"@typescript-eslint/parser": "^7.13.0",
+		"builtin-modules": "^3.3.0",
+		"cross-env": "^7.0.3",
+		"esbuild": "^0.21.4",
+		"eslint": "^8.57.0",
+		"obsidian": "latest",
+		"tslib": "2.6.2",
+		"typescript": "^5.4.5"
+	}
+}

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.js.map
+.DS_Store
+
+# Local Steam credentials (never commit)
+env
+
+# Test vault runtime state (keep the vault scaffold, ignore generated/session data)
+test-vault/.obsidian/workspace*.json
+test-vault/.obsidian/plugins/*/main.js
+test-vault/.obsidian/plugins/*/manifest.json
+test-vault/.obsidian/plugins/*/styles.css
+test-vault/.obsidian/plugins/*/data.json
+test-vault/SteamLibrary/

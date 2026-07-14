@@ -1,0 +1,12 @@
+.steam-library-sync-status {
+	margin-top: 0.5em;
+	font-size: 0.85em;
+}
+
+.steam-library-sync-status.is-success {
+	color: var(--text-success);
+}
+
+.steam-library-sync-status.is-error {
+	color: var(--text-error);
+}
